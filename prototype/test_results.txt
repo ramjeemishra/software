@@ -1,0 +1,38 @@
+Run date: 16 Dec 2026
+Python 3.9.6
+
+test_TC24_duplicate_by_normalised_name_and_city (test_ims.TestCompanyRecords) ... ok
+test_TC25_duplicate_by_gstin (test_ims.TestCompanyRecords) ... ok
+test_TC26_same_name_other_city_is_not_duplicate (test_ims.TestCompanyRecords) ... ok
+test_TC14_valid_document_lifecycle (test_ims.TestDocumentStatus) ... ok
+test_TC15_cannot_verify_pending_document (test_ims.TestDocumentStatus) ... ok
+test_TC16_student_cannot_verify_own_document (test_ims.TestDocumentStatus) ... ok
+test_TC17_approval_blocked_without_verified_documents (test_ims.TestDocumentStatus) ... ok
+test_TC18_approval_allowed_with_verified_documents (test_ims.TestDocumentStatus) ... ok
+test_TC01_duration_minimum_boundary_accepted (test_ims.TestDuration) ... ok
+test_TC02_duration_below_minimum_rejected (test_ims.TestDuration) ... ok
+test_TC03_duration_maximum_boundary_accepted (test_ims.TestDuration) ... ok
+test_TC04_duration_above_maximum_rejected (test_ims.TestDuration) ... ok
+test_TC05_end_before_start_rejected (test_ims.TestDuration) ... ok
+test_TC27_capacity_is_1008 (test_ims.TestEstimationScheduleRiskMetrics) ... ok
+test_TC28_critical_path_and_duration (test_ims.TestEstimationScheduleRiskMetrics) ... ok
+test_TC29_risk_ranking_by_exposure (test_ims.TestEstimationScheduleRiskMetrics) ... ok
+test_TC30_completion_and_pending_metrics (test_ims.TestEstimationScheduleRiskMetrics) ... ok
+test_TC19_low_mark_triggers_additional_review (test_ims.TestEvaluationWorkflow) ... ok
+test_TC20_low_attendance_triggers_additional_review (test_ims.TestEvaluationWorkflow) ... ok
+test_TC21_overdue_after_seven_days (test_ims.TestEvaluationWorkflow) ... ok
+test_TC22_completion_requires_all_rules (test_ims.TestEvaluationWorkflow) ... ok
+test_TC23_completion_blocked_by_low_attendance (test_ims.TestEvaluationWorkflow) ... ok
+test_TC06_mark_lower_boundary_zero_accepted (test_ims.TestMarks) ... ok
+test_TC07_mark_upper_boundary_100_accepted (test_ims.TestMarks) ... ok
+test_TC08_mark_negative_rejected (test_ims.TestMarks) ... ok
+test_TC09_mark_above_100_rejected (test_ims.TestMarks) ... ok
+test_TC10_mark_non_numeric_rejected (test_ims.TestMarks) ... ok
+test_TC11_mark_entered_only_by_assigned_mentor (test_ims.TestMarks) ... ok
+test_TC12_marks_locked_after_submission (test_ims.TestMarks) ... ok
+test_TC13_correction_needs_officer_and_reason (test_ims.TestMarks) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.001s
+
+OK

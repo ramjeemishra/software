@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SITES: Your Project, Explained Simply</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 16mm 17mm 16mm;
+    @bottom-left { content: "SITES · Case Study 155 · Study guide"; font: 8pt "Avenir Next", sans-serif; color: #8A8475; }
+    @bottom-right { content: counter(page); font: 600 8.5pt "Avenir Next", sans-serif; color: #1C1B19; }
+  }
+  @page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+
+  :root { --ink: #1C1B19; --muted: #6E685C; --line: #DCD5C4; --cream: #F7F4EC; --yellow: #F3C94B;
+          --yellow-soft: #FBF0CC; --blue: #2E5E8C; --blue-soft: #E6EEF6; --green: #3F7D4E; --red: #B5473A; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; font-size: 9.8pt; line-height: 1.45;
+         color: var(--ink); margin: 0; }
+  h1, h2, h3, .cond { font-family: "Avenir Next Condensed", "Avenir Next", "Arial Narrow", sans-serif; }
+  h1 { font-size: 27pt; font-weight: 700; line-height: 1.05; margin: 0 0 4mm; letter-spacing: -.01em; }
+  h2 { font-size: 14.5pt; font-weight: 700; margin: 5mm 0 1.6mm; break-after: avoid; }
+  h3 { font-size: 11.5pt; font-weight: 700; margin: 3.6mm 0 1.2mm; break-after: avoid; }
+  p { margin: 0 0 2.1mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 5.5mm; }
+  li { margin-bottom: .8mm; }
+  strong { font-weight: 600; }
+  code, .mono { font-family: "SF Mono", Menlo, monospace; font-size: 8.6pt; background: #EFEBE0; padding: .3mm 1.2mm; border-radius: 1mm; }
+
+  .part { break-before: page; }
+  .sect { margin-top: 9mm; }
+  .part-head { break-inside: avoid; break-after: avoid; }
+  h2.deliv { border-top: 1.4pt solid var(--ink); padding-top: 3mm; margin-top: 6mm; font-size: 16pt; }
+  .kicker { font-size: 8.2pt; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5mm; }
+  .lead { font-size: 11pt; line-height: 1.45; margin-bottom: 3mm; }
+  .part-head { border-bottom: 2.2pt solid var(--ink); padding-bottom: 2.4mm; margin-bottom: 4mm; }
+  .part-head .num { display: inline-block; background: var(--yellow); font-family: "Avenir Next Condensed", sans-serif;
+                    font-weight: 700; font-size: 10pt; padding: .6mm 2.6mm; border-radius: 1mm; margin-bottom: 2mm; }
+
+  /* boxes */
+  .box { border-radius: 2mm; padding: 2.4mm 3.6mm .8mm; margin: 2mm 0 3mm; break-inside: avoid; }
+  .box .tag { font-size: 7.6pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1.2mm; }
+  .simple { background: var(--cream); border: .6pt solid var(--line); }
+  .simple .tag { color: var(--muted); }
+  .daily { background: var(--yellow-soft); border-left: 3pt solid var(--yellow); }
+  .daily .tag { color: #8A6A00; }
+  .yours { background: var(--blue-soft); border-left: 3pt solid var(--blue); }
+  .yours .tag { color: var(--blue); }
+  .viva { border: 1pt solid var(--ink); }
+  .viva .tag { color: var(--ink); }
+
+  table { width: 100%; border-collapse: collapse; margin: 1.6mm 0 3.4mm; font-size: 8.9pt; break-inside: avoid; }
+  table.long { break-inside: auto; }
+  th { text-align: left; font-weight: 600; background: #EEE9DC; padding: 1.3mm 2mm; border-bottom: 1pt solid var(--ink); }
+  td { padding: 1.15mm 2mm; border-bottom: .5pt solid var(--line); vertical-align: top; }
+  tr { break-inside: avoid; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  tr.crit td { background: #FBF0CC; }
+  tr.total td { font-weight: 700; border-top: 1pt solid var(--ink); }
+
+  figure { margin: 2mm 0 3.5mm; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; border: .5pt solid var(--line); border-radius: 1.5mm; }
+  figcaption { font-size: 8.4pt; color: var(--muted); margin-top: 1.5mm; }
+
+  .grid { display: grid; gap: 2.6mm; margin: 3mm 0 4mm; }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .tile { border: .7pt solid var(--line); border-radius: 2mm; padding: 2.6mm 3mm; background: #FFFDF8; break-inside: avoid; }
+  .tile .big { font-family: "Avenir Next Condensed", sans-serif; font-size: 18pt; font-weight: 700; line-height: 1.1; }
+  .tile .lbl { font-size: 8.3pt; color: var(--muted); line-height: 1.3; }
+  .tile h3 { margin-top: 0; }
+
+  .flow { display: flex; align-items: stretch; gap: 0; margin: 3mm 0 4mm; }
+  .step { flex: 1; border: .8pt solid var(--ink); border-radius: 2mm; padding: 2mm 2.2mm; font-size: 8.4pt; line-height: 1.3; background: #FFFDF8; }
+  .step b { display: block; font-family: "Avenir Next Condensed", sans-serif; font-size: 9.8pt; margin-bottom: .6mm; }
+  .step .who { color: var(--muted); font-size: 7.6pt; text-transform: uppercase; letter-spacing: .08em; }
+  .step.hl { background: var(--yellow-soft); }
+  .arrow { align-self: center; padding: 0 1.2mm; font-weight: 700; color: var(--muted); }
+
+  .tree { font-family: "SF Mono", Menlo, monospace; font-size: 8.5pt; line-height: 1.55; background: var(--cream);
+          border: .6pt solid var(--line); border-radius: 2mm; padding: 3mm 4mm; white-space: pre; break-inside: avoid; margin: 2mm 0 4mm; }
+  .tree .c { color: var(--muted); }
+  .formula { font-family: "Avenir Next Condensed", sans-serif; font-size: 13pt; font-weight: 700; text-align: center;
+             background: var(--cream); border-radius: 2mm; padding: 2.4mm; margin: 2mm 0 3.5mm; }
+
+  .qa { break-inside: avoid; margin-bottom: 2.6mm; }
+  .qa .q { font-weight: 600; }
+  .qa .q::before { content: "Q. "; color: var(--blue); font-weight: 700; }
+  .qa .a::before { content: "A. "; color: var(--green); font-weight: 700; }
+
+  /* cover */
+  .cover { page: cover; height: 297mm; width: 210mm; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  .cover .band { background: var(--yellow); padding: 26mm 20mm 14mm; }
+  .cover .band .kicker { color: var(--ink); opacity: .75; }
+  .cover h1 { font-size: 44pt; margin: 3mm 0 4mm; }
+  .cover .sub { font-size: 13.5pt; max-width: 150mm; line-height: 1.45; }
+  .cover .body { flex: 1; background: var(--cream); padding: 13mm 20mm 16mm; display: flex; flex-direction: column; }
+  .cover .meta { font-size: 10pt; line-height: 1.75; }
+  .cover .meta b { display: inline-block; width: 30mm; color: var(--muted); font-weight: 500; }
+  .cover .inside { margin-top: auto; border-top: 1.4pt solid var(--ink); padding-top: 4mm; }
+  .cover .inside ol { columns: 2; column-gap: 10mm; padding-left: 5mm; font-size: 10pt; }
+
+  .toc { list-style: none; padding: 0; margin: 2mm 0 0; }
+  .toc li { display: flex; gap: 4mm; padding: 1.7mm 0; border-bottom: .5pt solid var(--line); margin: 0; break-inside: avoid; }
+  .toc .tn { font-family: "Avenir Next Condensed", sans-serif; font-weight: 700; font-size: 13pt; width: 9mm; }
+  .toc .tt { font-weight: 600; font-size: 10.8pt; }
+  .toc .td { color: var(--muted); font-size: 9pt; }
+  .small { font-size: 8.8pt; color: var(--muted); }
+  .keep { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ COVER -->
+<section class="cover">
+  <div class="band">
+    <div class="kicker">Software Engineering &amp; Project Management · Case Study 155</div>
+    <h1>Your project,<br>explained simply</h1>
+    <div class="sub">A study guide to the Student Internship Tracking and Evaluation System (SITES): what it is, why it exists, how it is built, and the subject behind it, taught with everyday examples.</div>
+  </div>
+  <div class="body">
+    <div class="meta">
+      <div><b>Student</b>Ramjee Mishra</div>
+      <div><b>Course</b>B.Tech CSE 2025–29, Semester III</div>
+      <div><b>Goes with</b>SITES Project Report.pdf and the SITES web app</div>
+      <div><b>How to read</b>Parts 1 to 5 explain your project. Parts 6 and 7 teach the subject. Part 9 tests you.</div>
+    </div>
+    <div class="inside">
+      <div class="kicker">Inside</div>
+      <ol>
+        <li>The project in one page</li>
+        <li>The problem you are solving</li>
+        <li>How your solution works</li>
+        <li>How it is built</li>
+        <li>The folder, file by file</li>
+        <li>What the subject is about</li>
+        <li>The six deliverables, taught one by one</li>
+        <li>Running and demoing the project</li>
+        <li>Test yourself: viva questions</li>
+        <li>Glossary</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ HOW TO USE -->
+<section class="part">
+  <div class="kicker">Before you start</div>
+  <h1>How to use this guide</h1>
+  <p class="lead">Your project report is written for an examiner. It is correct, but it is dense. This guide covers the same project and the same numbers in plain language, so that you understand every page of the report and can explain it in your own words.</p>
+
+  <p>Throughout the guide you will see four kinds of boxes:</p>
+  <div class="grid g2">
+    <div class="box simple"><div class="tag">In simple words</div><p>The idea, with no jargon.</p></div>
+    <div class="box daily"><div class="tag">Everyday example</div><p>The same idea in something you already know: tea, trains, cricket, food delivery.</p></div>
+    <div class="box yours"><div class="tag">In your project</div><p>Exactly where the idea shows up in SITES, with the real numbers.</p></div>
+    <div class="box viva"><div class="tag">Remember for the viva</div><p>The one or two lines worth saying out loud if asked.</p></div>
+  </div>
+
+  <h2>Contents</h2>
+  <ul class="toc">
+    <li><span class="tn">1</span><span><span class="tt">The project in one page</span><br><span class="td">What SITES is, the key numbers, and what you are handing in.</span></span></li>
+    <li><span class="tn">2</span><span><span class="tt">The problem you are solving</span><br><span class="td">Why spreadsheets fail for 480 internships, and why a custom system was chosen.</span></span></li>
+    <li><span class="tn">3</span><span><span class="tt">How your solution works</span><br><span class="td">The five users, the life of one internship, and the eight rules.</span></span></li>
+    <li><span class="tn">4</span><span><span class="tt">How it is built</span><br><span class="td">The rule engine, the tests, the web app and the report scripts.</span></span></li>
+    <li><span class="tn">5</span><span><span class="tt">The folder, file by file</span><br><span class="td">What every folder and file is for.</span></span></li>
+    <li><span class="tn">6</span><span><span class="tt">What the subject is about</span><br><span class="td">Software engineering, the software life cycle, and project management.</span></span></li>
+    <li><span class="tn">7</span><span><span class="tt">The six deliverables, taught one by one</span><br><span class="td">SRS, UML, project plan, capacity, testing, risk and closure.</span></span></li>
+    <li><span class="tn">8</span><span><span class="tt">Running and demoing the project</span><br><span class="td">Commands, and a five-minute demo script.</span></span></li>
+    <li><span class="tn">9</span><span><span class="tt">Test yourself</span><br><span class="td">Likely viva questions with short answers.</span></span></li>
+    <li><span class="tn">10</span><span><span class="tt">Glossary</span><br><span class="td">Every technical word in one place.</span></span></li>
+  </ul>
+</section>
+
+<!-- ============================================================ PART 1 -->
+<section class="part">
+  <div class="part-head"><div class="num">PART 1</div><h1>The project in one page</h1></div>
+
+  <p class="lead">SITES is a web application for a college placement cell. It keeps track of every student's internship from the day it is registered to the day it is completed, and it makes sure every evaluation is done on time and done correctly.</p>
+
+  <div class="box simple"><div class="tag">In simple words</div>
+    <p>Today the college tracks internships in spreadsheets. With 480 students, things slip through: a missing document, a mentor who forgot to give marks, a mark typed as 110, the same company entered twice. SITES replaces the spreadsheets with one central system that has rules built in, so these mistakes are either blocked or flagged automatically.</p>
+  </div>
+
+  <div class="box viva"><div class="tag">Say it in 30 seconds</div>
+    <p>"My case study is SITES, a Student Internship Tracking and Evaluation System. The college tracks 480 internships across 8 departments in spreadsheets, which leads to missing documents, late evaluations and wrong marks. I specified a central web system, designed it in UML, planned it with the critical path method (30 working days), calculated the evaluation load (1,008 checkpoints), wrote 30 automated tests that all pass, and ranked the four main risks. I also built a working web app that runs on the same business rules."</p>
+  </div>
+
+  <h2>The numbers to know by heart</h2>
+  <div class="grid g4">
+    <div class="tile"><div class="big">8 × 60</div><div class="lbl">departments × students in each</div></div>
+    <div class="tile"><div class="big">480</div><div class="lbl">internships per cycle</div></div>
+    <div class="tile"><div class="big">1,008</div><div class="lbl">evaluation checkpoints: 960 regular + 48 extra reviews</div></div>
+    <div class="tile"><div class="big">30 days</div><div class="lbl">project length; critical path A–B–D–E–F</div></div>
+    <div class="tile"><div class="big">21 · 12</div><div class="lbl">functional · non-functional requirements</div></div>
+    <div class="tile"><div class="big">8</div><div class="lbl">business rules, BR-01 to BR-08</div></div>
+    <div class="tile"><div class="big">30 / 30</div><div class="lbl">automated tests passed</div></div>
+    <div class="tile"><div class="big">R1 = R3</div><div class="lbl">top risks tie at exposure 3.0; R1 wins on impact</div></div>
+  </div>
+
+  <h2>What you are handing in</h2>
+  <table>
+    <tr><th style="width:30%">Item</th><th>What it contains</th></tr>
+    <tr><td><strong>1. SRS</strong></td><td>What the system must do (21 functional requirements), how well it must do it (12 non-functional requirements), 8 business rules, and a traceability matrix.</td></tr>
+    <tr><td><strong>2. UML package</strong></td><td>7 diagrams: use case, class, 2 sequence, 2 activity, 1 state.</td></tr>
+    <tr><td><strong>3. Project plan</strong></td><td>Work breakdown, task network, critical path calculation, Gantt chart, milestones.</td></tr>
+    <tr><td><strong>4. Capacity analysis</strong></td><td>The 1,008 calculation, a "what if" table, and mentor workload.</td></tr>
+    <tr><td><strong>5. Test plan &amp; evidence</strong></td><td>30 automated test cases with results, 9 planned manual tests, and a defect log.</td></tr>
+    <tr><td><strong>6. Risk register &amp; closure</strong></td><td>4 ranked risks, a risk matrix, the RMMM plan, 8 metrics, closure note, lessons learned.</td></tr>
+    <tr><td><strong>Extras</strong></td><td>A working rule engine in Python, a web app with 9 pages, and the scripts that rebuild every diagram.</td></tr>
+  </table>
+</section>
+
+<!-- ============================================================ PART 2 -->
+<section class="sect">
+  <div class="part-head"><div class="num">PART 2</div><h1>The problem you are solving</h1></div>
+
+  <p class="lead">Every semester, 480 students go out on internships. For each one, the placement cell must collect documents, assign a faculty mentor, track attendance, and collect two sets of marks. Today all of this lives in spreadsheets.</p>
+
+  <div class="box daily"><div class="tag">Everyday example</div>
+    <p>Think of a school trip where the class teacher keeps one notebook for 60 permission slips, bus fees and medical forms. With one class, it works. Now imagine one notebook for 480 children, copied and passed between 8 teachers. Someone writes in an old copy. A slip goes missing and nobody notices until the bus is leaving. One child's name is written twice, spelled two ways. That is the placement cell today.</p>
+  </div>
+
+  <h2>What goes wrong with spreadsheets</h2>
+  <table>
+    <tr><th style="width:31%">What happens today</th><th style="width:31%">What it causes</th><th>How SITES fixes it</th></tr>
+    <tr><td>Many copies of the sheet</td><td>Nobody knows which copy is correct</td><td>One central database that everyone sees</td></tr>
+    <tr><td>Any value can be typed in a cell</td><td>Marks like 110 or −5; end date before start date</td><td>Checks on every field: marks 0–100, duration 28–168 days</td></tr>
+    <tr><td>No status for documents</td><td>Missing offer letters found too late</td><td>Each document moves Pending → Submitted → Verified / Rejected</td></tr>
+    <tr><td>Pending evaluations found by scrolling</td><td>Late mentors go unnoticed</td><td>Overdue flags and a "pending" dashboard</td></tr>
+    <tr><td>Company names typed freely</td><td>"Infotech Pvt Ltd" and "INFOTECH PRIVATE LIMITED" stored as two companies</td><td>Duplicate check by GSTIN, or by cleaned-up name + city</td></tr>
+    <tr><td>Anyone with the file can edit any mark</td><td>Wrong or changed marks cannot be traced</td><td>Marks lock on submit; changes need approval and are logged</td></tr>
+    <tr><td>Sheets e-mailed around</td><td>Student personal data exposed</td><td>Login and role-based access</td></tr>
+    <tr><td>Reports built by hand</td><td>Hours of copy-paste each term</td><td>Live dashboard and one-click reports</td></tr>
+  </table>
+
+  <h2>Why build a new system instead of something else?</h2>
+  <p>The report compares three options. This comparison is your <strong>justification</strong>, which the brief asks for.</p>
+  <table>
+    <tr><th style="width:30%">Option</th><th>Good</th><th>Bad</th><th class="n">Verdict</th></tr>
+    <tr><td>A. Keep spreadsheets on a shared drive</td><td>Cheapest, no effort</td><td>Every problem above remains</td><td class="n">Rejected</td></tr>
+    <tr><td>B. Buy a commercial placement / ERP product</td><td>Ready-made</td><td>Yearly licence cost; does not know the college's own rules; hard to change</td><td class="n">Not preferred</td></tr>
+    <tr class="crit"><td>C. Build SITES</td><td>Enforces the college's rules; the college owns it</td><td>Needs a 30-day project</td><td class="n"><strong>Chosen</strong></td></tr>
+  </table>
+  <div class="box daily"><div class="tag">Everyday example</div>
+    <p>It is like choosing clothes for a wedding. Option A is wearing your old clothes: free, but they don't fit the occasion. Option B is buying ready-made: quick, but it never fits perfectly and you pay every time. Option C is getting it tailored: it takes some time, but it fits exactly and it is yours.</p>
+  </div>
+</section>
+
+<!-- ============================================================ PART 3 -->
+<section class="sect">
+  <div class="part-head"><div class="num">PART 3</div><h1>How your solution works</h1></div>
+
+  <h2>The five people who use SITES</h2>
+  <p>In software engineering these are called <strong>actors</strong>: anyone (or anything) outside the system that uses it.</p>
+  <table>
+    <tr><th style="width:24%">Actor</th><th>What they do in SITES</th></tr>
+    <tr><td><strong>Student</strong></td><td>Registers the internship, uploads documents, sees own status and marks.</td></tr>
+    <tr><td><strong>Placement Officer (PO)</strong></td><td>Verifies or rejects documents, manages companies, assigns mentors, approves mark corrections, watches the dashboard.</td></tr>
+    <tr><td><strong>Faculty Mentor</strong></td><td>Sees the list of mentees and enters checkpoint marks.</td></tr>
+    <tr><td><strong>Company Supervisor</strong></td><td>Submits weekly attendance and feedback for interns.</td></tr>
+    <tr><td><strong>Administrator</strong></td><td>Manages users, departments, batches and settings.</td></tr>
+  </table>
+
+  <h2>The life of one internship</h2>
+  <p>Follow one student, Priya from CSE, through the system.</p>
+  <div class="flow">
+    <div class="step"><span class="who">Student</span><b>1. Register</b>Company, role and dates. Duration must be 28–168 days.</div><div class="arrow">→</div>
+    <div class="step"><span class="who">Student</span><b>2. Upload</b>Offer letter and NOC.</div><div class="arrow">→</div>
+    <div class="step"><span class="who">Officer</span><b>3. Verify</b>Each document is verified or rejected with a reason.</div><div class="arrow">→</div>
+    <div class="step hl"><span class="who">System</span><b>4. Active</b>Internship goes ACTIVE; two checkpoints are created.</div><div class="arrow">→</div>
+    <div class="step"><span class="who">Mentor</span><b>5. Marks</b>Mid-term and final marks, 0–100, locked on submit.</div><div class="arrow">→</div>
+    <div class="step hl"><span class="who">Officer</span><b>6. Complete</b>All marks in, certificate verified, attendance ≥ 75%.</div>
+  </div>
+  <p>One branch can be added along the way: if Priya scores <strong>below 40</strong> at a checkpoint, or her attendance falls <strong>below 75%</strong>, SITES automatically adds <strong>one additional review</strong> checkpoint. That extra review is where the "+48" in 1,008 comes from.</p>
+
+  <div class="box daily"><div class="tag">Everyday example</div>
+    <p>This is just like ordering from a food delivery app. You place the order (register). The restaurant confirms it (verify). It moves through clear stages you can see: <em>placed → preparing → out for delivery → delivered</em>. You can't mark your own order "delivered": only the delivery partner can. SITES gives internships and documents the same kind of clear stages, with clear rules about who may move them forward.</p>
+  </div>
+
+  <h2>The eight business rules</h2>
+  <p>A <strong>business rule</strong> is a rule of the college, not of the software. The software's job is to enforce it.</p>
+  <table>
+    <tr><th style="width:10%">Rule</th><th style="width:44%">In plain words</th><th>Everyday comparison</th></tr>
+    <tr><td>BR-01</td><td>An internship must last between 28 and 168 days, and end after it starts.</td><td>A gym membership: minimum one month, maximum six.</td></tr>
+    <tr><td>BR-02</td><td>Marks are numbers from 0 to 100. Only the assigned mentor enters them, and they lock once submitted.</td><td>An exam answer sheet: once handed in, you can't take it back and change it.</td></tr>
+    <tr><td>BR-03</td><td>A document moves Pending → Submitted → Verified or Rejected. Only the student submits; only the officer verifies.</td><td>Parcel tracking: only the courier can mark it "delivered".</td></tr>
+    <tr><td>BR-04</td><td>Mark below 40, or attendance below 75%, adds one additional review.</td><td>Scoring below the pass mark earns you a re-test.</td></tr>
+    <tr><td>BR-05</td><td>Two companies are the same if the GSTIN matches, or the cleaned name and city match.</td><td>Your phone's "merge duplicate contacts". GSTIN is like Aadhaar for a business.</td></tr>
+    <tr><td>BR-06</td><td>Completion needs every checkpoint marked, the certificate verified, and attendance ≥ 75%.</td><td>You get your degree only after passing every exam and meeting attendance.</td></tr>
+    <tr><td>BR-07</td><td>An evaluation still pending 7 days after its due date is overdue.</td><td>A library book: late after the grace period.</td></tr>
+    <tr><td>BR-08</td><td>Changing a locked mark needs officer approval and a reason, and is logged.</td><td>A correction on a bank cheque needs a signature next to it.</td></tr>
+  </table>
+
+  <h2>The dashboard</h2>
+  <p>The placement officer watches eight <strong>metrics</strong> (M1 to M8), such as completion rate, evaluation-pending rate and overdue count. Each has a target and a point at which someone must act.</p>
+  <div class="box daily"><div class="tag">Everyday example</div>
+    <p>A car dashboard does not drive the car. It tells you when something needs attention: fuel low, engine hot. The SITES dashboard does the same for the placement cell: "ECE has 23% of evaluations pending, above the 20% limit, so escalate."</p>
+  </div>
+</section>
+
+<!-- ============================================================ PART 4 -->
+<section class="sect">
+  <div class="part-head"><div class="num">PART 4</div><h1>How it is built</h1></div>
+
+  <p class="lead">The project has four working pieces. The most important idea is that the college's rules are written <strong>once</strong>, in one file, and everything else uses that file.</p>
+
+  <div class="box daily"><div class="tag">Everyday example</div>
+    <p>Think of a restaurant. There is one <strong>recipe book</strong> in the kitchen. A <strong>taste-tester</strong> checks that every dish matches the recipe. The <strong>dining room</strong> is where customers order. The <strong>menu card</strong> describes the food to people outside. If the recipe changes, every dish changes with it, because nobody cooks from memory.</p>
+  </div>
+
+  <table>
+    <tr><th style="width:19%">Piece</th><th style="width:25%">File(s)</th><th style="width:16%">Restaurant</th><th>What it does</th></tr>
+    <tr><td><strong>Rule engine</strong></td><td><code>prototype/ims_core.py</code></td><td>Recipe book</td><td>All eight business rules, plus the critical path, the capacity sum and the risk ranking, written in Python.</td></tr>
+    <tr><td><strong>Tests</strong></td><td><code>prototype/test_ims.py</code></td><td>Taste-tester</td><td>30 automated test cases (TC-01 to TC-30) that check every rule. All 30 pass.</td></tr>
+    <tr><td><strong>Web app</strong></td><td><code>app/</code></td><td>Dining room</td><td>9 pages people click through. Every button calls the rule engine.</td></tr>
+    <tr><td><strong>Report &amp; diagrams</strong></td><td><code>build/</code>, <code>diagrams/</code></td><td>Menu card</td><td>Scripts that draw all 12 diagrams and write the project report.</td></tr>
+  </table>
+
+  <h2>The tools used</h2>
+  <table>
+    <tr><th style="width:22%">Tool</th><th>What it is, in one line</th></tr>
+    <tr><td>Python</td><td>The programming language everything is written in.</td></tr>
+    <tr><td>unittest</td><td>Python's built-in testing library; runs the 30 test cases.</td></tr>
+    <tr><td>Streamlit</td><td>Turns a Python script into a web app, with no HTML or JavaScript needed.</td></tr>
+    <tr><td>Altair and pandas</td><td>pandas holds the data as tables; Altair draws the interactive charts in the app.</td></tr>
+    <tr><td>matplotlib</td><td>Draws the UML and project-management diagrams as images.</td></tr>
+    <tr><td>python-docx</td><td>Writes the Word version of the report from code.</td></tr>
+  </table>
+
+  <h2>What happens when a mentor clicks "Submit mark"</h2>
+  <ol>
+    <li>The Evaluations page reads the mark typed in, for example <code>35</code>.</li>
+    <li>It asks the rule engine to check it. Is it a number? Between 0 and 100? At most 2 decimals? Is this person the assigned mentor? (BR-02)</li>
+    <li>If anything fails, the page shows the reason, for example "Mark must be between 0 and 100", and nothing is saved.</li>
+    <li>If it passes, the mark is saved and <strong>locked</strong>, and the checkpoint becomes EVALUATED.</li>
+    <li>The engine checks BR-04: 35 is below 40, so one additional review is created, due 14 days later.</li>
+    <li>An entry goes into the audit log: who, what, when.</li>
+    <li>The dashboard numbers update immediately.</li>
+  </ol>
+  <p>The same check in step 2 is what test cases TC-06 to TC-11 run automatically. That is why you can say the app and the tests agree: they use the same code.</p>
+
+  <h2>About the data in the app</h2>
+  <div class="box yours"><div class="tag">In your project</div>
+    <p>The app is filled with <strong>made-up sample data</strong>: 480 fictional students, 30 fictional companies and 32 mentors. It is generated from a fixed starting number (seed 155), so the same sample appears every time. Any change you make lasts only while your browser tab is open; the <em>Reset sample data</em> button restores it. Say this clearly in a demo: it is a demonstration, not real student data.</p>
+  </div>
+</section>
+
+<!-- ============================================================ PART 5 -->
+<section class="sect">
+  <div class="part-head"><div class="num">PART 5</div><h1>The folder, file by file</h1></div>
+
+  <div class="tree">SE_Ram/
+├── SE_Ram.pdf                          <span class="c">the case study brief you were given</span>
+├── SITES Project Report.pdf            <span class="c">the main submission: all six deliverables</span>
+├── SITES Study Guide.pdf               <span class="c">this guide</span>
+├── README.md                           <span class="c">short note on how to run everything</span>
+├── requirements.txt                    <span class="c">list of Python packages the app needs</span>
+│
+├── prototype/                          <span class="c">THE RULES</span>
+│   ├── ims_core.py                     <span class="c">rule engine: BR-01..08, CPM, capacity, risk</span>
+│   ├── test_ims.py                     <span class="c">30 automated tests, TC-01..TC-30</span>
+│   └── test_results.txt                <span class="c">output of the last test run (30/30 OK)</span>
+│
+├── app/                                <span class="c">THE WEB APP</span>
+│   ├── streamlit_app.py                <span class="c">entry point: page setup and sidebar menu</span>
+│   ├── data.py                         <span class="c">sample data, shared helpers, styling</span>
+│   └── views/                          <span class="c">one file per page</span>
+│       ├── overview.py                 <span class="c">home: key numbers, charts, what needs attention</span>
+│       ├── register.py                 <span class="c">register an internship (BR-01, BR-05)</span>
+│       ├── documents.py                <span class="c">verify documents, approve, complete (BR-03, BR-06)</span>
+│       ├── evaluations.py              <span class="c">enter marks, corrections, audit log (BR-02/04/08)</span>
+│       ├── companies.py                <span class="c">company list and duplicate check</span>
+│       ├── monitoring.py               <span class="c">the M1..M8 metrics with targets</span>
+│       ├── planning.py                 <span class="c">live capacity and critical-path calculators</span>
+│       ├── risks.py                    <span class="c">editable risk register and matrix</span>
+│       └── about.py                    <span class="c">rules table, report download, UML viewer</span>
+│
+├── diagrams/                           <span class="c">12 PNG images used in the report and app</span>
+│
+├── build/                              <span class="c">SCRIPTS THAT MAKE THE DOCUMENTS</span>
+│   ├── diagrams.py                     <span class="c">draws all 12 diagrams</span>
+│   ├── report.py                       <span class="c">writes the project report</span>
+│   └── guide.html                      <span class="c">source of this guide</span>
+│
+├── .streamlit/config.toml              <span class="c">app colours and fonts (copy also in app/)</span>
+└── .claude/                            <span class="c">settings for the coding assistant; ignore</span></div>
+
+  <div class="box simple"><div class="tag">In simple words</div>
+    <p>Three folders matter most. <strong>prototype/</strong> is the brain (rules and tests). <strong>app/</strong> is the face (what people click). <strong>diagrams/</strong> and the report are the paperwork. Folders and files starting with a dot are hidden settings.</p>
+  </div>
+
+  <h2>The 12 diagrams</h2>
+  <table>
+    <tr><th style="width:42%">File</th><th>What it shows</th></tr>
+    <tr><td><code>uml_usecase.png</code></td><td>Who uses the system and for what</td></tr>
+    <tr><td><code>uml_class.png</code></td><td>The main things in the system and how they connect</td></tr>
+    <tr><td><code>uml_sequence_registration.png</code>, <code>…_evaluation.png</code></td><td>The order of messages for registering, and for marking</td></tr>
+    <tr><td><code>uml_activity_registration.png</code>, <code>…_evaluation.png</code></td><td>The workflows as flowcharts</td></tr>
+    <tr><td><code>uml_state_document.png</code></td><td>The stages a document passes through</td></tr>
+    <tr><td><code>pm_wbs.png</code>, <code>pm_network.png</code>, <code>pm_gantt.png</code></td><td>Work breakdown, task network, timeline</td></tr>
+    <tr><td><code>capacity_departments.png</code>, <code>risk_matrix.png</code></td><td>Checkpoints per department; risks on a grid</td></tr>
+  </table>
+</section>
+
+<!-- ============================================================ PART 6 -->
+<section class="sect">
+  <div class="part-head"><div class="num">PART 6</div><h1>What the subject is about</h1></div>
+
+  <p class="lead">Your subject has two halves. <strong>Software engineering</strong> is about building the right software, the right way. <strong>Project management</strong> is about delivering it on time, within budget, without nasty surprises.</p>
+
+  <h2>Software engineering</h2>
+  <div class="box simple"><div class="tag">In simple words</div>
+    <p>Software engineering means building software with a plan, the way engineers build bridges, instead of just starting to type code. Coding is only one step. Before it come understanding what is needed and designing the solution; after it come testing and maintenance.</p>
+  </div>
+  <div class="box daily"><div class="tag">Everyday example</div>
+    <p>Nobody builds a house by buying bricks and starting to stack them. First you talk to the family about what they need (requirements), then an architect draws plans (design), then builders build (coding), then an inspector checks it (testing), and finally the family moves in and calls the plumber when a tap leaks (maintenance). Software is the same.</p>
+  </div>
+
+  <h2>The software development life cycle (SDLC)</h2>
+  <table>
+    <tr><th style="width:15%">Phase</th><th style="width:30%">Question it answers</th><th style="width:28%">Planning a family trip</th><th>In your project</th></tr>
+    <tr><td><strong>Requirements</strong></td><td>What exactly is needed?</td><td>Where, when, budget, who's coming</td><td>SRS (Deliverable 1)</td></tr>
+    <tr><td><strong>Design</strong></td><td>How will it be organised?</td><td>Route map and hotel plan</td><td>UML package (Deliverable 2)</td></tr>
+    <tr><td><strong>Planning</strong></td><td>Who does what, by when?</td><td>Booking order and timetable</td><td>Project plan, capacity (3, 4)</td></tr>
+    <tr><td><strong>Build</strong></td><td>Make it.</td><td>Book tickets, pack bags</td><td>Rule engine and web app</td></tr>
+    <tr><td><strong>Test</strong></td><td>Does it work as specified?</td><td>Check tickets, ID, bookings</td><td>Test plan and evidence (5)</td></tr>
+    <tr><td><strong>Deploy &amp; maintain</strong></td><td>Put it to use; fix and improve.</td><td>Travel; sort problems on the way</td><td>Closure note, lessons learned (6)</td></tr>
+  </table>
+
+  <h3>Ways of moving through the phases</h3>
+  <ul>
+    <li><strong>Waterfall:</strong> do each phase once, fully, in order. Like building a house: you can't change the foundation after the walls are up. Good when requirements are clear.</li>
+    <li><strong>Iterative / Agile:</strong> build a small working piece, show it, improve it, repeat. Like cooking for guests and tasting as you go. Good when requirements are unclear or change.</li>
+    <li><strong>Prototyping:</strong> build a quick working model to understand the problem better. Like a model of a building made before the real one.</li>
+  </ul>
+  <div class="box yours"><div class="tag">In your project</div>
+    <p>The report follows a <strong>plan-driven</strong> path (requirements → design → plan → test). The rule engine and web app are a <strong>prototype</strong>: a working model that proves the rules make sense. Writing it actually found a missing rule (who may change a locked mark), which became defect DEF-04.</p>
+  </div>
+
+  <h2>Project management</h2>
+  <div class="box simple"><div class="tag">In simple words</div>
+    <p>Project management is planning and controlling work so that it finishes on time, within budget, and delivers what was promised. Its main tools are breaking work into tasks, estimating, scheduling, tracking progress, and managing risks.</p>
+  </div>
+  <div class="box daily"><div class="tag">Everyday example: the triple constraint</div>
+    <p>Planning a wedding: the <strong>guest list</strong> (scope), the <strong>date</strong> (time) and the <strong>budget</strong> (cost) are tied together. Invite 200 more people and either the budget grows or the date moves. Every project has this triangle. Change one corner and the others feel it.</p>
+  </div>
+  <p>The second half of your case study, Deliverables 3, 4 and 6, is project management: scheduling with the critical path, estimating capacity, and managing risk.</p>
+</section>
+
+<!-- ============================================================ PART 7 : D1 -->
+<section class="sect">
+  <div class="part-head"><div class="num">PART 7</div><h1>The six deliverables, taught one by one</h1></div>
+  <p class="lead">Each deliverable below has the same four steps: the idea in simple words, an everyday example, where it appears in your project, and what to remember.</p>
+
+  <h2>Deliverable 1 · SRS (Software Requirements Specification)</h2>
+  <div class="box simple"><div class="tag">In simple words</div>
+    <p>The SRS is the written agreement about <strong>what</strong> the system must do, before anyone decides <strong>how</strong>. It must be clear enough that a developer can build from it and a tester can test against it. Yours follows the IEEE 830 standard layout.</p>
+  </div>
+  <div class="box daily"><div class="tag">Everyday example</div>
+    <p>When you give a tailor your measurements, the list is the "SRS" for your shirt. If you forget to say "full sleeves", you can't complain later. A vague requirement like "make it nice" can't be checked; "sleeve length 62 cm" can.</p>
+  </div>
+
+  <h3>The parts of your SRS</h3>
+  <table>
+    <tr><th style="width:26%">Part</th><th style="width:40%">Meaning</th><th>Example from SITES</th></tr>
+    <tr><td><strong>Elicitation</strong></td><td>How requirements are collected: interviews, questionnaires, observation.</td><td>Questionnaire for 60 students; interviews with placement staff and mentors.</td></tr>
+    <tr><td><strong>Functional requirement (FR)</strong></td><td>Something the system must <em>do</em>.</td><td>FR-03: reject a duration outside 28–168 days.</td></tr>
+    <tr><td><strong>Non-functional requirement (NFR)</strong></td><td><em>How well</em> it must do it: speed, security, usability.</td><td>NFR-01: 95% of pages load in ≤ 3 s with 200 users.</td></tr>
+    <tr><td><strong>Business rule (BR)</strong></td><td>A college policy the system must enforce.</td><td>BR-04: mark &lt; 40 → additional review.</td></tr>
+    <tr><td><strong>MoSCoW priority</strong></td><td>Must, Should, Could, Won't.</td><td>FR-15 (reminders) is a Should; most are Musts.</td></tr>
+    <tr><td><strong>Traceability matrix (RTM)</strong></td><td>A table linking every requirement to its design and its test.</td><td>FR-12 → use case UC04 → class EvaluationCheckpoint → tests TC-06 to TC-11.</td></tr>
+  </table>
+  <div class="box daily"><div class="tag">Everyday example: FR vs NFR</div>
+    <p>For a phone: "it can make calls" is functional. "The battery lasts a full day" and "it unlocks in under a second" are non-functional. Both matter; a phone that makes calls but dies in an hour is useless. A good NFR is <strong>measurable</strong>, which is why yours have numbers in them.</p>
+  </div>
+  <div class="box daily"><div class="tag">Everyday example: traceability</div>
+    <p>Packing for a trip with a checklist, and writing next to each item which bag it went in. At the airport you can prove nothing was forgotten. The RTM proves every requirement was designed and tested.</p>
+  </div>
+  <div class="box viva"><div class="tag">Remember for the viva</div>
+    <p>21 FRs, 12 NFRs, 8 BRs. FR = what it does, NFR = how well. The RTM links each FR to a use case, a class and a test case. Gaps in the brief were written down as assumptions A1–A7.</p>
+  </div>
+</section>
+
+<!-- ============================================================ D2 UML -->
+<section class="sect">
+  <h2 class="deliv">Deliverable 2 · The UML package</h2>
+  <div class="box simple"><div class="tag">In simple words</div>
+    <p>UML (Unified Modelling Language) is a standard set of drawings for software. Each kind of diagram shows the system from one angle. Together they are the blueprint, the way a house has a floor plan, a wiring plan and a plumbing plan.</p>
+  </div>
+
+  <h3>Use case diagram: who does what</h3>
+  <p>Stick figures are <strong>actors</strong> (users); ovals are <strong>use cases</strong> (things they can do). An «include» means "always also does this"; an «extend» means "sometimes also does this".</p>
+  <div class="box daily"><div class="tag">Everyday example</div>
+    <p>At a restaurant: the customer <em>orders food</em> and <em>pays the bill</em>; the chef <em>cooks</em>; the cashier <em>takes payment</em>. "Pay bill" always <em>includes</em> "print receipt". "Apply discount" <em>extends</em> "pay bill" only when a coupon is used.</p>
+  </div>
+  <figure><img src="../diagrams/uml_usecase.png" style="max-height:100mm"><figcaption>Your use case diagram: 5 actors, 13 use cases. "Schedule additional review" extends "Submit evaluation".</figcaption></figure>
+
+  <h3>Class diagram: the things and how they connect</h3>
+  <p>A <strong>class</strong> is a template; an <strong>object</strong> is one real thing made from it. Each class box lists its data (attributes) and actions (methods).</p>
+  <ul>
+    <li><strong>Inheritance</strong> ("is a"): Student, Mentor, Officer and Supervisor are all kinds of <code>User</code>. Like: a car and a bike are both vehicles.</li>
+    <li><strong>Composition</strong> ("is made of, can't live without"): an Internship's documents and checkpoints are deleted with it. Like: rooms of a house.</li>
+    <li><strong>Multiplicity</strong> (how many): one internship has <code>2..3</code> checkpoints, two regular plus at most one review.</li>
+  </ul>
+  <div class="box daily"><div class="tag">Everyday example</div>
+    <p>A blank admission form is a class: it has fields (name, roll number) and things you can do with it (submit). Your filled-in form is an object. Every student's form follows the same template but holds different values.</p>
+  </div>
+</section>
+
+<section>
+  <h3>Sequence diagram: the conversation, step by step</h3>
+  <p>Shows messages passing between parts of the system in time order, top to bottom. Boxes labelled <strong>opt</strong> mean "only if this condition is true"; <strong>alt</strong> means "either this or that".</p>
+  <div class="box daily"><div class="tag">Everyday example</div>
+    <p>Ordering on a food app: you → app "place order"; app → restaurant "new order"; restaurant → app "accepted"; app → you "order confirmed". Written down in order, with arrows, that is a sequence diagram.</p>
+  </div>
+  <div class="box yours"><div class="tag">In your project</div>
+    <p>SD-1 shows registration and document verification; SD-2 shows marking. In SD-2 an <em>opt [mark &lt; 40 or attendance &lt; 75%]</em> frame creates the additional review. A review of SD-1 found the duplicate-company check was drawn inside an <em>opt</em> even though it always runs: defect DEF-05, fixed.</p>
+  </div>
+
+  <h3>Activity diagram: the workflow as a flowchart</h3>
+  <p>Rounded boxes are actions, diamonds are decisions, and the black dot is the start. Like a recipe: "Is the water boiling? No → wait. Yes → add tea leaves."</p>
+  <div class="box yours"><div class="tag">In your project</div>
+    <p>AD-1 is the registration workflow; AD-2 is the evaluation workflow, with a loop for the additional review and a branch for overdue reminders.</p>
+  </div>
+
+  <h3>State diagram: the stages one thing passes through</h3>
+  <p>Shows every state an object can be in, and what moves it from one to the next.</p>
+  <div class="box daily"><div class="tag">Everyday example</div>
+    <p>A train ticket: <em>Waiting list → RAC → Confirmed</em>, or <em>Cancelled</em>. It can't jump from Cancelled back to Confirmed. A state diagram makes these allowed and forbidden moves visible.</p>
+  </div>
+  <figure><img src="../diagrams/uml_state_document.png" style="max-height:44mm"><figcaption>Document states. Tests TC-14 to TC-16 check that the forbidden moves are blocked.</figcaption></figure>
+  <div class="box viva"><div class="tag">Remember for the viva</div>
+    <p>7 diagrams: use case, class, 2 sequence, 2 activity, 1 state. They all use the same names and statuses, and the report includes a consistency check table that shows this.</p>
+  </div>
+</section>
+
+<!-- ============================================================ D3 PLAN -->
+<section class="sect">
+  <h2 class="deliv">Deliverable 3 · The project plan</h2>
+
+  <h3>Work Breakdown Structure (WBS)</h3>
+  <div class="box simple"><div class="tag">In simple words</div>
+    <p>Break the whole project into smaller and smaller pieces until each piece is small enough to estimate and assign to someone.</p>
+  </div>
+  <div class="box daily"><div class="tag">Everyday example</div>
+    <p>"Plan a birthday party" → venue, food, guests, decoration → food → order cake, plan snacks, buy drinks. Nobody can estimate "the party", but everyone can estimate "order the cake".</p>
+  </div>
+  <figure><img src="../diagrams/pm_wbs.png" style="max-height:52mm"><figcaption>Your WBS, three levels deep.</figcaption></figure>
+
+  <h3>Dependencies and the Critical Path Method (CPM)</h3>
+  <div class="box simple"><div class="tag">In simple words</div>
+    <p>Some tasks must wait for others; some can run side by side. The <strong>critical path</strong> is the longest chain of tasks from start to finish. Its length is the shortest possible time for the whole project. Any delay on it delays everything. Tasks off it have <strong>slack</strong>: spare time they can lose without harm.</p>
+  </div>
+  <div class="box daily"><div class="tag">Everyday example: making breakfast</div>
+    <p>Boiling water for tea takes 5 minutes, then the tea brews for 3 (8 in total). Making toast takes 4. You can do them in parallel. Breakfast is ready in 8 minutes, set by the tea chain, which is the critical path. The toast has 4 minutes of slack: you can start it up to 4 minutes late and still finish on time. If the water takes 2 minutes longer, breakfast is 2 minutes late. If the toast takes 2 minutes longer, nothing changes.</p>
+  </div>
+
+  <div class="box yours"><div class="tag">In your project</div>
+    <p>Six tasks from the brief. B (Student) and C (Company) run in parallel after A, and D waits for both.</p>
+  </div>
+  <table>
+    <tr><th>Task</th><th class="n">Days</th><th>Waits for</th><th class="n">ES</th><th class="n">EF</th><th class="n">LS</th><th class="n">LF</th><th class="n">Slack</th></tr>
+    <tr class="crit"><td>A Requirements</td><td class="n">5</td><td>–</td><td class="n">0</td><td class="n">5</td><td class="n">0</td><td class="n">5</td><td class="n">0</td></tr>
+    <tr class="crit"><td>B Student Module</td><td class="n">6</td><td>A</td><td class="n">5</td><td class="n">11</td><td class="n">5</td><td class="n">11</td><td class="n">0</td></tr>
+    <tr><td>C Company Module</td><td class="n">5</td><td>A</td><td class="n">5</td><td class="n">10</td><td class="n">6</td><td class="n">11</td><td class="n"><strong>1</strong></td></tr>
+    <tr class="crit"><td>D Evaluation Module</td><td class="n">8</td><td>B, C</td><td class="n">11</td><td class="n">19</td><td class="n">11</td><td class="n">19</td><td class="n">0</td></tr>
+    <tr class="crit"><td>E Report Module</td><td class="n">6</td><td>D</td><td class="n">19</td><td class="n">25</td><td class="n">19</td><td class="n">25</td><td class="n">0</td></tr>
+    <tr class="crit"><td>F Testing</td><td class="n">5</td><td>E</td><td class="n">25</td><td class="n">30</td><td class="n">25</td><td class="n">30</td><td class="n">0</td></tr>
+  </table>
+  <p class="small">Highlighted rows are on the critical path. ES/EF = earliest start/finish; LS/LF = latest start/finish.</p>
+</section>
+
+<section>
+  <h3>How the table is worked out</h3>
+  <ol>
+    <li><strong>Forward pass</strong> (earliest times, left to right): a task starts when its <em>last</em> predecessor finishes. ES = biggest EF before it; EF = ES + days. D waits for B (11) and C (10), so D starts at 11.</li>
+    <li><strong>Backward pass</strong> (latest times, right to left): start from the end (30) and subtract. LF = smallest LS after it; LS = LF − days. C must finish by 11 (when D starts), so its LS is 11 − 5 = 6.</li>
+    <li><strong>Slack</strong> = LS − ES. For C: 6 − 5 = <strong>1 day</strong>. Every other task has 0, so they are critical.</li>
+  </ol>
+  <div class="formula">Path A–B–D–E–F = 5+6+8+6+5 = 30 days &nbsp;·&nbsp; Path A–C–D–E–F = 5+5+8+6+5 = 29 days</div>
+  <figure><img src="../diagrams/pm_network.png" style="max-height:52mm"><figcaption>The network diagram with forward and backward pass values.</figcaption></figure>
+
+  <h3>Gantt chart and milestones</h3>
+  <p>A Gantt chart is the plan as a timeline: one bar per task, laid on a calendar. <strong>Milestones</strong> are checkpoints with no duration, like "SRS signed off on day 5". It's like the timetable for an exam season: each subject on its dates, with result day as a milestone.</p>
+  <figure><img src="../diagrams/pm_gantt.png" style="max-height:52mm"><figcaption>Your Gantt chart. The calendar dates (4 Jan to 12 Feb 2027) are illustrative, from assumption A7.</figcaption></figure>
+  <div class="box viva"><div class="tag">Remember for the viva</div>
+    <p>30 working days. Critical path A–B–D–E–F. Only C has slack, 1 day; if C slips 2 days it becomes critical and the project grows to 31. The Evaluation Module (8 days) is the longest critical task, so its design starts early.</p>
+  </div>
+</section>
+
+<!-- ============================================================ D4 CAPACITY -->
+<section class="sect">
+  <h2 class="deliv">Deliverable 4 · Capacity analysis</h2>
+  <div class="box simple"><div class="tag">In simple words</div>
+    <p>Capacity analysis answers: "How much work will the system and the people have to handle?" You need this number to size the servers and to plan mentors' time.</p>
+  </div>
+  <div class="box daily"><div class="tag">Everyday example</div>
+    <p>A teacher has 60 students and gives 2 tests each, which makes 120 papers to check. If 1 in 10 students fails and needs a re-test, add 6 more papers: 126 in total. That is exactly your calculation, for one department.</p>
+  </div>
+
+  <h3>The calculation, step by step</h3>
+  <table>
+    <tr><th>Step</th><th>Working</th><th class="n">Result</th></tr>
+    <tr><td>Total students</td><td>8 departments × 60</td><td class="n">480</td></tr>
+    <tr><td>Regular checkpoints</td><td>480 × 2 (mid-term and final)</td><td class="n">960</td></tr>
+    <tr><td>Students needing a review</td><td>10% of 480</td><td class="n">48</td></tr>
+    <tr><td>Extra checkpoints</td><td>48 × 1 (assumption A2)</td><td class="n">48</td></tr>
+    <tr class="total"><td>Total planned checkpoints</td><td>960 + 48</td><td class="n">1,008</td></tr>
+  </table>
+  <p>Per department that is 60 + 60 + 6 = <strong>126</strong>. Test TC-27 recomputes 1,008 automatically.</p>
+  <figure><img src="../diagrams/capacity_departments.png" style="max-height:49mm"><figcaption>Checkpoints per department.</figcaption></figure>
+
+  <h3>Sensitivity analysis: "what if we're wrong?"</h3>
+  <p>The 10% review rate is a guess. A sensitivity table shows how the answer changes if the guess is off. It is like checking your monthly budget at petrol ₹100, ₹110 and ₹120 a litre before deciding.</p>
+  <table>
+    <tr><th>Review rate</th><th class="n">0%</th><th class="n">5%</th><th class="n">10%</th><th class="n">15%</th><th class="n">20%</th></tr>
+    <tr><td>Total if a review = 1 checkpoint</td><td class="n">960</td><td class="n">984</td><td class="n"><strong>1,008</strong></td><td class="n">1,032</td><td class="n">1,056</td></tr>
+    <tr><td>Total if a review = 2 checkpoints</td><td class="n">960</td><td class="n">1,008</td><td class="n">1,056</td><td class="n">1,104</td><td class="n">1,152</td></tr>
+  </table>
+
+  <h3>Workload</h3>
+  <p>With one mentor per 15 students (32 mentors in all) and about 30 minutes per evaluation, each mentor handles about 1,008 ÷ 32 ≈ <strong>31.5</strong> checkpoints per cycle. At the busiest point, 480 evaluations fall due in one window. That is why NFR-01 asks the system to handle 200 users at once.</p>
+  <div class="box viva"><div class="tag">Remember for the viva</div>
+    <p>960 + 48 = 1,008. The 48 comes from 10% of 480 students needing one extra review each. If a review repeated both checkpoints, the answer would be 1,056; the report shows both readings.</p>
+  </div>
+</section>
+
+<!-- ============================================================ D5 TESTING -->
+<section class="sect">
+  <h2 class="deliv">Deliverable 5 · Test plan &amp; evidence</h2>
+  <div class="box simple"><div class="tag">In simple words</div>
+    <p>Testing means trying the system on purpose with chosen inputs and checking that the output is what the requirements say. A <strong>test plan</strong> says what will be tested, how, by whom, and when you are done. <strong>Evidence</strong> is the proof that the tests were actually run.</p>
+  </div>
+
+  <h3>Verification and validation</h3>
+  <ul>
+    <li><strong>Verification:</strong> "Are we building the product right?" Does it match the specification?</li>
+    <li><strong>Validation:</strong> "Are we building the right product?" Does it actually help the user?</li>
+  </ul>
+  <div class="box daily"><div class="tag">Everyday example</div>
+    <p>A cake baked exactly to the recipe passes verification. If the customer wanted an eggless cake and the recipe had eggs, it fails validation.</p>
+  </div>
+
+  <h3>Levels of testing</h3>
+  <table>
+    <tr><th style="width:17%">Level</th><th style="width:38%">What is tested</th><th>Like checking a new car…</th></tr>
+    <tr><td>Unit</td><td>One small piece, such as one rule</td><td>each part on its own: brakes, lights</td></tr>
+    <tr><td>Integration</td><td>Pieces working together</td><td>brakes plus the brake lights</td></tr>
+    <tr><td>System</td><td>The whole system end to end</td><td>a full test drive</td></tr>
+    <tr><td>Acceptance (UAT)</td><td>Real users doing real tasks</td><td>the buyer's own test drive before paying</td></tr>
+  </table>
+
+  <h3>Black box and white box</h3>
+  <p><strong>Black box:</strong> test from the outside, using only the requirements, without looking at the code. Like checking a calculator by typing sums. <strong>White box:</strong> test with knowledge of the code inside, making sure every branch runs. Like a mechanic checking every wire.</p>
+
+  <h3>Boundary value analysis (BVA)</h3>
+  <div class="box simple"><div class="tag">In simple words</div>
+    <p>Bugs hide at the edges. If the limit is 28, test 27 (just outside), 28 (on the edge), and the same at the top limit.</p>
+  </div>
+  <div class="box daily"><div class="tag">Everyday example</div>
+    <p>A lift says "maximum 8 people". The interesting tests are 8 people (must work) and 9 people (must warn). Testing with 3 people tells you almost nothing.</p>
+  </div>
+  <div class="box yours"><div class="tag">In your project</div>
+    <p>Duration: TC-02 tries 27 days (rejected), TC-01 tries 28 (accepted), TC-03 tries 168 (accepted), TC-04 tries 169 (rejected). Marks: 0 and 100 are accepted; −1 and 100.5 are rejected. Review trigger: mark 39 triggers a review and 40 doesn't; attendance 74.9% triggers one and 75% doesn't.</p>
+  </div>
+
+  <h3>Equivalence partitioning</h3>
+  <p>Split all possible inputs into groups that should behave the same, and test one value from each group. For marks: valid numbers (0–100), too low, too high, and not a number at all ("abc", empty, true/false). One test per group is enough, instead of trying every number.</p>
+
+  <h3>State-transition testing</h3>
+  <p>Try every allowed and every forbidden move in a state diagram. TC-15 tries to verify a document that was never submitted; it must be blocked, just as an order can't be "delivered" before it is "shipped".</p>
+</section>
+
+<section>
+  <h3>Anatomy of a test case</h3>
+  <table>
+    <tr><th style="width:22%">Field</th><th>Example: TC-19</th></tr>
+    <tr><td>ID</td><td>TC-19</td></tr>
+    <tr><td>Requirement</td><td>FR-14 (additional review)</td></tr>
+    <tr><td>Input</td><td>Mark 39, then mark 40, both with 90% attendance</td></tr>
+    <tr><td>Expected result</td><td>39 → review created; 40 → no review</td></tr>
+    <tr><td>Actual result</td><td>Pass</td></tr>
+  </table>
+
+  <h3>Static testing and the defect log</h3>
+  <p><strong>Dynamic testing</strong> runs the software. <strong>Static testing</strong> means reviewing documents and designs without running anything, like proof-reading an essay before submitting it. Your 30 automated tests all passed on the first run, so your five defects (DEF-01 to DEF-05) were all found by static review. For example, DEF-01: the brief gave no limit for internship length, so the rule couldn't be tested; it was fixed by adding assumption A1.</p>
+  <p><strong>Severity</strong> says how bad a defect is (High, Medium, Low), the way a doctor ranks a fracture above a scratch.</p>
+
+  <div class="grid g3">
+    <div class="tile"><div class="big">30 / 30</div><div class="lbl">automated tests passed (TC-01 to TC-30), run with Python unittest</div></div>
+    <div class="tile"><div class="big">9</div><div class="lbl">manual system and acceptance tests planned (ST-01 to ST-09)</div></div>
+    <div class="tile"><div class="big">5</div><div class="lbl">defects found by static review, all closed</div></div>
+  </div>
+  <div class="box viva"><div class="tag">Remember for the viva</div>
+    <p>The tests focus on the three areas the brief names: document status, evaluation marks and duration rules. BVA tests the edges (27/28, 168/169, 39/40). Exit criteria: all Must tests pass and no open Critical or High defects. Be honest that the ST tests are planned, not run.</p>
+  </div>
+</section>
+
+<!-- ============================================================ D6 RISK -->
+<section class="sect">
+  <h2 class="deliv">Deliverable 6 · Risk register &amp; closure note</h2>
+  <div class="box simple"><div class="tag">In simple words</div>
+    <p>A <strong>risk</strong> is something that <em>might</em> go wrong. You can't remove every risk, so you score them, deal with the worst first, and plan what to do if they happen.</p>
+  </div>
+  <div class="formula">Exposure = Probability (how likely, 0 to 1) × Impact (how bad, 1 to 10)</div>
+  <div class="box daily"><div class="tag">Everyday example</div>
+    <p>Rain on the day of an outdoor cricket match: probability 0.6, impact 5 (match delayed). Exposure 3.0. A stolen phone: probability 0.05, impact 9. Exposure 0.45. You worry about the rain first, even though the phone would hurt more, because it is far more likely.</p>
+  </div>
+
+  <h3>Your four risks</h3>
+  <table>
+    <tr><th>Rank</th><th>Risk</th><th class="n">P</th><th class="n">I</th><th class="n">Exposure</th></tr>
+    <tr class="crit"><td>1</td><td>R1 Missing internship documents</td><td class="n">0.5</td><td class="n">6</td><td class="n">3.0</td></tr>
+    <tr class="crit"><td>2</td><td>R3 Delayed mentor feedback</td><td class="n">0.6</td><td class="n">5</td><td class="n">3.0</td></tr>
+    <tr><td>3</td><td>R2 Incorrect evaluation marks</td><td class="n">0.3</td><td class="n">8</td><td class="n">2.4</td></tr>
+    <tr><td>4</td><td>R4 Duplicate company records</td><td class="n">0.3</td><td class="n">5</td><td class="n">1.5</td></tr>
+  </table>
+  <p><strong>The tie.</strong> R1 and R3 both score 3.0. You broke the tie by <strong>impact</strong> (6 beats 5), because when two risks are equally likely to cost you, the one that hurts more if it happens deserves attention first. A missing document blocks a student's approval and completion entirely. This tie-break is assumption A6.</p>
+  <figure><img src="../diagrams/risk_matrix.png" style="max-height:56mm"><figcaption>The risk matrix: probability across, impact up, shaded by exposure.</figcaption></figure>
+</section>
+
+<section>
+  <h3>RMMM: Mitigation, Monitoring, Management</h3>
+  <table>
+    <tr><th style="width:17%">Step</th><th style="width:33%">Meaning</th><th style="width:25%">Rain example</th><th>R1 in your project</th></tr>
+    <tr><td><strong>Mitigation</strong></td><td>Lower the chance or the damage, in advance</td><td>Carry an umbrella</td><td>Mandatory checklist; internship can't go active without documents</td></tr>
+    <tr><td><strong>Monitoring</strong></td><td>Watch for early warning signs</td><td>Check the forecast</td><td>Document backlog metric (M5), weekly report</td></tr>
+    <tr><td><strong>Management</strong></td><td>What to do if it happens anyway</td><td>Book a cab</td><td>Officer follows up; escalate to HOD after 7 days</td></tr>
+  </table>
+
+  <h3>Metrics: how the project is kept under control</h3>
+  <p>Eight measurable numbers, each with a target and an action trigger. Two examples: <strong>M2 evaluation-pending rate</strong>, target ≤ 10%, escalate above 20%; <strong>M3 overdue evaluations</strong>, target 0. In the web app's Monitoring page they show as <em>On track</em>, <em>Watch</em> or <em>Act now</em>.</p>
+
+  <h3>Closure note and lessons learned</h3>
+  <div class="box simple"><div class="tag">In simple words</div>
+    <p>The closure note formally ends the project: it lists every deliverable and its status, and the items still open. Lessons learned record what you would do differently next time.</p>
+  </div>
+  <div class="box daily"><div class="tag">Everyday example</div>
+    <p>After a family trip: "Everything booked was used (closure). Next time, book the train earlier and pack less (lessons learned)."</p>
+  </div>
+  <div class="box yours"><div class="tag">Your lessons, in short</div>
+    <ul>
+      <li>Resolve unclear points early: three of the five defects came from gaps in the brief.</li>
+      <li>Writing rules as code finds missing rules (who may change a locked mark).</li>
+      <li>One day of slack is almost no buffer; a real plan needs contingency.</li>
+      <li>Equal risk scores can hide different consequences; look at impact too.</li>
+      <li>Review diagrams for meaning, not just looks (DEF-05).</li>
+    </ul>
+  </div>
+  <div class="box viva"><div class="tag">Remember for the viva</div>
+    <p>Exposure = P × I. Order R1, R3, R2, R4. R1 and R3 tie at 3.0, and R1 wins on impact. R2 has the biggest impact (8), so it is watched closely despite its lower probability. RMMM = reduce it, watch it, handle it.</p>
+  </div>
+</section>
+
+<!-- ============================================================ PART 8 -->
+<section class="part">
+  <div class="part-head"><div class="num">PART 8</div><h1>Running and demoing the project</h1></div>
+
+<div class="keep">
+  <h2>Run the tests</h2>
+  <p>Open Terminal in the <code>SE_Ram</code> folder and run:</p>
+  <div class="tree">cd prototype
+python3 -m unittest test_ims -v</div>
+  </div>
+  <p>You should see 30 lines ending in <code>ok</code>, then <code>Ran 30 tests</code> and <code>OK</code>.</p>
+
+  <h2>Run the web app</h2>
+  <div class="tree">pip install -r requirements.txt        <span class="c">first time only</span>
+streamlit run app/streamlit_app.py</div>
+  <p>Your browser opens <code>http://localhost:8501</code>. To stop it, press <strong>Ctrl + C</strong> in Terminal. If you change the app's colour settings, restart it, because settings are read only at start-up.</p>
+
+  <h2>A five-minute demo script</h2>
+  <table>
+    <tr><th style="width:5%">#</th><th style="width:22%">Page</th><th style="width:38%">Do this</th><th>What it proves</th></tr>
+    <tr><td>1</td><td>Overview</td><td>Point at 480 internships, 1,008 checkpoints and the pending-by-department chart.</td><td>The problem: who is pending is visible at a glance.</td></tr>
+    <tr><td>2</td><td>Register internship</td><td>Add company "NIMBUS DATA LABS PRIVATE LIMITED", city Mumbai.</td><td>BR-05: blocked as a duplicate of an existing company.</td></tr>
+    <tr><td>3</td><td>Evaluations</td><td>Enter mark 105, then mark 35.</td><td>BR-02: 105 rejected. BR-04: 35 is saved, locked and triggers a review.</td></tr>
+    <tr><td>4</td><td>Document verification</td><td>Act as Student and click Verify.</td><td>BR-03: only the placement officer can verify.</td></tr>
+    <tr><td>5</td><td>Capacity &amp; schedule</td><td>Change Company Module from 5 to 8 days.</td><td>CPM: the project grows to 32 days and the critical path moves.</td></tr>
+  </table>
+  <div class="box viva"><div class="tag">Tip</div>
+    <p>Start the demo by saying the data is made-up sample data. End it by running the 30 tests, so the examiner sees the evidence happen live.</p>
+  </div>
+</section>
+
+<!-- ============================================================ PART 9 -->
+<section class="sect">
+  <div class="part-head"><div class="num">PART 9</div><h1>Test yourself</h1></div>
+  <p class="lead">Cover the answers and try each question aloud. These are the questions an examiner is most likely to ask.</p>
+
+  <div class="qa"><div class="q">What problem does your project solve?</div><div class="a">The placement cell tracks 480 internships in spreadsheets, so documents go missing, evaluations are late, marks can be wrong or changed without trace, and companies get duplicated. SITES centralises the data and enforces the rules.</div></div>
+  <div class="qa"><div class="q">Why build a custom system instead of buying one?</div><div class="a">A commercial product is costly every year and doesn't know the college's own rules. A custom system enforces them exactly and the college owns it. Spreadsheets were rejected because every problem would remain.</div></div>
+  <div class="qa"><div class="q">What is the difference between a functional and a non-functional requirement?</div><div class="a">Functional is what the system does (reject a mark above 100). Non-functional is how well it does it (pages load in 3 seconds for 200 users). Good NFRs are measurable.</div></div>
+  <div class="qa"><div class="q">What is a traceability matrix and why is it useful?</div><div class="a">A table linking each requirement to its use case, design class and test case. It proves nothing was forgotten in design or testing.</div></div>
+  <div class="qa"><div class="q">What is the difference between «include» and «extend»?</div><div class="a">Include always happens as part of the base use case. Extend happens only sometimes, under a condition. "Schedule additional review" extends "Submit evaluation" because it only happens for marks below 40 or attendance below 75%.</div></div>
+  <div class="qa"><div class="q">What is composition in your class diagram?</div><div class="a">Internship is composed of its documents, attendance records and checkpoints. They cannot exist without the internship; delete the internship and they go too.</div></div>
+  <div class="qa"><div class="q">How did you calculate 1,008?</div><div class="a">8 × 60 = 480 students; × 2 checkpoints = 960; 10% of students need one extra review = 48; 960 + 48 = 1,008.</div></div>
+  <div class="qa"><div class="q">What is the critical path and how long is the project?</div><div class="a">Requirements → Student Module → Evaluation Module → Report Module → Testing, 30 working days. It is the longest path, so any delay on it delays the project.</div></div>
+  <div class="qa"><div class="q">What is slack? Which task has it?</div><div class="a">Slack is how long a task can be delayed without delaying the project: LS − ES. Only the Company Module has slack, 1 day (6 − 5).</div></div>
+  <div class="qa"><div class="q">What happens if the Company Module takes 8 days?</div><div class="a">Path A–C–D–E–F becomes 32 days, longer than 30, so it becomes the new critical path and the project finishes on day 32.</div></div>
+  <div class="qa"><div class="q">What is boundary value analysis? Give an example.</div><div class="a">Testing at and just beyond each limit, where bugs are most likely. Duration: 27 rejected, 28 accepted, 168 accepted, 169 rejected.</div></div>
+  <div class="qa"><div class="q">If all 30 tests passed, where did your defects come from?</div><div class="a">Static testing: reviewing the brief, requirements and diagrams. For example, the brief had no duration limits (DEF-01) and one sequence diagram had a wrong frame (DEF-05).</div></div>
+  <div class="qa"><div class="q">Why is R1 ranked above R3 when both have exposure 3.0?</div><div class="a">The tie is broken by impact: R1's impact is 6, R3's is 5. A missing document blocks approval and completion entirely.</div></div>
+  <div class="qa"><div class="q">What does RMMM stand for?</div><div class="a">Risk Mitigation, Monitoring and Management: reduce the risk beforehand, watch for warning signs, and have a plan if it happens.</div></div>
+  <div class="qa"><div class="q">How do you know the web app follows the same rules as the report?</div><div class="a">Every button in the app calls the same rule engine (<code>ims_core.py</code>) that the 30 tests check. The rules are written once.</div></div>
+  <div class="qa"><div class="q">What assumptions did you make, and why?</div><div class="a">The brief left gaps, so I recorded A1–A7: duration 28–168 days, a review adds one checkpoint, review triggers below 40 or below 75%, marks out of 100, overdue after 7 days, ties broken by impact, and a 5-day working week. Each lives in one place and is easy to change.</div></div>
+</section>
+
+<!-- ============================================================ PART 10 -->
+<section class="sect">
+  <div class="part-head"><div class="num">PART 10</div><h1>Glossary</h1></div>
+  <table class="long">
+    <thead><tr><th style="width:26%">Term</th><th>Meaning</th></tr></thead>
+    <tr><td>Actor</td><td>A user or outside system that interacts with the software.</td></tr>
+    <tr><td>Additional review</td><td>An extra checkpoint added when a mark is below 40 or attendance is below 75%.</td></tr>
+    <tr><td>Assumption</td><td>A decision written down where the brief was unclear (A1–A7).</td></tr>
+    <tr><td>Audit log</td><td>A permanent record of who changed what, and when.</td></tr>
+    <tr><td>Boundary value analysis</td><td>Testing at and just past each limit.</td></tr>
+    <tr><td>Business rule</td><td>An organisation's policy that the software must enforce.</td></tr>
+    <tr><td>Checkpoint</td><td>One scheduled evaluation of an internship (mid-term, final, or review).</td></tr>
+    <tr><td>Class / object</td><td>A template / one real thing made from it.</td></tr>
+    <tr><td>Composition</td><td>A "made of" link where the parts can't exist without the whole.</td></tr>
+    <tr><td>CPM</td><td>Critical Path Method: finds the longest chain of dependent tasks.</td></tr>
+    <tr><td>Critical path</td><td>The chain of tasks with zero slack; it sets the project length.</td></tr>
+    <tr><td>Defect</td><td>A fault in a document, design or code. Severity says how serious.</td></tr>
+    <tr><td>Equivalence partitioning</td><td>Grouping inputs that behave alike and testing one from each group.</td></tr>
+    <tr><td>ES / EF / LS / LF</td><td>Earliest start / earliest finish / latest start / latest finish.</td></tr>
+    <tr><td>Exposure</td><td>Risk probability × impact.</td></tr>
+    <tr><td>Gantt chart</td><td>A bar chart of tasks on a calendar.</td></tr>
+    <tr><td>GSTIN</td><td>A company's unique 15-character tax registration number.</td></tr>
+    <tr><td>Milestone</td><td>A key checkpoint in a project, with no duration.</td></tr>
+    <tr><td>MoSCoW</td><td>Priority scale: Must, Should, Could, Won't.</td></tr>
+    <tr><td>NOC</td><td>No-Objection Certificate from the college allowing the internship.</td></tr>
+    <tr><td>Prototype</td><td>A working model built to test ideas before the full system.</td></tr>
+    <tr><td>RMMM</td><td>Risk Mitigation, Monitoring and Management plan.</td></tr>
+    <tr><td>RTM</td><td>Requirements Traceability Matrix.</td></tr>
+    <tr><td>SDLC</td><td>Software Development Life Cycle: requirements, design, build, test, deploy, maintain.</td></tr>
+    <tr><td>Slack (float)</td><td>How long a task can slip without delaying the project.</td></tr>
+    <tr><td>SRS</td><td>Software Requirements Specification.</td></tr>
+    <tr><td>Static / dynamic testing</td><td>Reviewing without running / testing by running the software.</td></tr>
+    <tr><td>UAT</td><td>User Acceptance Testing, done by real users.</td></tr>
+    <tr><td>UML</td><td>Unified Modelling Language: standard diagrams for software.</td></tr>
+    <tr><td>Verification / validation</td><td>Built right? / Built the right thing?</td></tr>
+    <tr><td>WBS</td><td>Work Breakdown Structure: the project split into smaller tasks.</td></tr>
+  </table>
+</section>
+
+</body>
+</html>
